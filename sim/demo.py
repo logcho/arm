@@ -1,7 +1,7 @@
 """Run the arm through a few moves and plot what the servos have to do.
 
     .venv/bin/python sim/demo.py          # writes sim/demo.png and sim/snapshot.png
-    .venv/bin/python -m mujoco.viewer --mjcf=sim/arm.xml   # interactive viewer
+    .venv/bin/python -m mujoco.viewer --mjcf="$PWD/sim/arm.xml"   # interactive viewer
 """
 
 from pathlib import Path
