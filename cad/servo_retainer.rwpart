@@ -1,0 +1,185 @@
+{
+  "format": "rustworks-part/1",
+  "name": "servo_retainer",
+  "units": "mm",
+  "parameters": {
+    "csk_d": 6.5,
+    "plate_t": 3.0,
+    "screw_d": 3.4
+  },
+  "features": [
+    {
+      "id": "f1",
+      "name": "RetainerOutline",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": -15.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": 18.0,
+          "y": 20.0
+        },
+        {
+          "type": "point",
+          "id": "p2",
+          "x": 38.5,
+          "y": 20.0
+        },
+        {
+          "type": "line",
+          "id": "l3",
+          "start": "p1",
+          "end": "p2"
+        },
+        {
+          "type": "point",
+          "id": "p4",
+          "x": 38.5,
+          "y": 61.65
+        },
+        {
+          "type": "line",
+          "id": "l5",
+          "start": "p2",
+          "end": "p4"
+        },
+        {
+          "type": "point",
+          "id": "p6",
+          "x": 18.0,
+          "y": 61.65
+        },
+        {
+          "type": "line",
+          "id": "l7",
+          "start": "p4",
+          "end": "p6"
+        },
+        {
+          "type": "line",
+          "id": "l8",
+          "start": "p6",
+          "end": "p1"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "horizontal",
+          "line": "l3"
+        },
+        {
+          "type": "horizontal",
+          "line": "l7"
+        },
+        {
+          "type": "vertical",
+          "line": "l5"
+        },
+        {
+          "type": "vertical",
+          "line": "l8"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "Plate",
+      "type": "extrude",
+      "sketch": "f1",
+      "depth": "plate_t",
+      "op": "boss"
+    },
+    {
+      "id": "f3",
+      "name": "ScrewHoles",
+      "type": "hole",
+      "plane": {
+        "base": "front",
+        "offset": -12.0
+      },
+      "points": [
+        [
+          22.0,
+          26.0
+        ],
+        [
+          32.0,
+          26.0
+        ]
+      ],
+      "diameter": "screw_d",
+      "countersink": {
+        "diameter": "csk_d",
+        "angle": 90.0
+      }
+    },
+    {
+      "id": "f4",
+      "name": "CornerRounds",
+      "type": "fillet",
+      "edges": [
+        {
+          "at": [
+            18.0,
+            20.0,
+            -13.5
+          ],
+          "kind": "line",
+          "length": 3.0,
+          "rel": [
+            0.0,
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "at": [
+            38.5,
+            20.0,
+            -13.5
+          ],
+          "kind": "line",
+          "length": 3.0,
+          "rel": [
+            1.0,
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "at": [
+            18.0,
+            61.65,
+            -13.5
+          ],
+          "kind": "line",
+          "length": 3.0,
+          "rel": [
+            0.0,
+            1.0,
+            0.5
+          ]
+        },
+        {
+          "at": [
+            38.5,
+            61.65,
+            -13.5
+          ],
+          "kind": "line",
+          "length": 3.0,
+          "rel": [
+            1.0,
+            1.0,
+            0.5
+          ]
+        }
+      ],
+      "radius": 2.0
+    }
+  ]
+}

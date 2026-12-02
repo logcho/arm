@@ -1,0 +1,161 @@
+{
+  "format": "rustworks-assembly/1",
+  "name": "shoulder",
+  "components": [
+    {
+      "id": "c1",
+      "name": "bracket",
+      "path": "shoulder_bracket.rwpart",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": true,
+      "color": [
+        0.6039216,
+        0.64705884,
+        0.69411767,
+        1.0
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "retainer",
+      "path": "servo_retainer.rwpart",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": true,
+      "color": [
+        0.9098039,
+        0.6392157,
+        0.23921569,
+        1.0
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "servo",
+      "path": "sts3215_ref.rwpart",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": true,
+      "color": [
+        0.2,
+        0.22745098,
+        0.26666668,
+        0.6
+      ]
+    },
+    {
+      "id": "c4",
+      "name": "link1",
+      "path": "link1.rwpart",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": true,
+      "color": [
+        0.30980393,
+        0.56078434,
+        0.8392157,
+        1.0
+      ]
+    },
+    {
+      "id": "c5",
+      "name": "servo2",
+      "path": "sts3215_ref.rwpart",
+      "position": [
+        100.0,
+        90.0,
+        39.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "fixed": true,
+      "color": [
+        0.2,
+        0.22745098,
+        0.26666668,
+        0.6
+      ]
+    },
+    {
+      "id": "c6",
+      "name": "retainer2",
+      "path": "servo_retainer.rwpart",
+      "position": [
+        100.0,
+        90.0,
+        39.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "fixed": true,
+      "color": [
+        0.9098039,
+        0.6392157,
+        0.23921569,
+        1.0
+      ]
+    },
+    {
+      "id": "c7",
+      "name": "link2",
+      "path": "link2.rwpart",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fixed": true,
+      "color": [
+        0.36078432,
+        0.72156864,
+        0.36078432,
+        1.0
+      ]
+    }
+  ],
+  "mates": []
+}

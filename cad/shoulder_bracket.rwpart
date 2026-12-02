@@ -1,0 +1,568 @@
+{
+  "format": "rustworks-part/1",
+  "name": "shoulder_bracket",
+  "units": "mm",
+  "parameters": {
+    "axis_h": 45.0,
+    "base_t": 5.0,
+    "brg_od": 22.0,
+    "brg_w": 7.0,
+    "cheek_t": 8.0,
+    "fit": 0.3,
+    "gap": 30.0,
+    "insert_d": 4.0,
+    "insert_depth": 6.0,
+    "servo_h": 35.0,
+    "servo_l": 45.2,
+    "servo_w": 24.7,
+    "shaft_off": 11.0,
+    "wall": 4.0
+  },
+  "features": [
+    {
+      "id": "f1",
+      "name": "BasePlate",
+      "type": "sketch",
+      "plane": "top",
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": -26.0,
+          "y": -27.0
+        },
+        {
+          "type": "point",
+          "id": "p2",
+          "x": 50.0,
+          "y": -27.0
+        },
+        {
+          "type": "line",
+          "id": "l3",
+          "start": "p1",
+          "end": "p2"
+        },
+        {
+          "type": "point",
+          "id": "p4",
+          "x": 50.0,
+          "y": 58.0
+        },
+        {
+          "type": "line",
+          "id": "l5",
+          "start": "p2",
+          "end": "p4"
+        },
+        {
+          "type": "point",
+          "id": "p6",
+          "x": -26.0,
+          "y": 58.0
+        },
+        {
+          "type": "line",
+          "id": "l7",
+          "start": "p4",
+          "end": "p6"
+        },
+        {
+          "type": "line",
+          "id": "l8",
+          "start": "p6",
+          "end": "p1"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "horizontal",
+          "line": "l3"
+        },
+        {
+          "type": "horizontal",
+          "line": "l7"
+        },
+        {
+          "type": "vertical",
+          "line": "l5"
+        },
+        {
+          "type": "vertical",
+          "line": "l8"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "Base",
+      "type": "extrude",
+      "sketch": "f1",
+      "depth": "base_t",
+      "op": "boss"
+    },
+    {
+      "id": "f3",
+      "name": "CradleOutline",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": -54.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": -15.3,
+          "y": 0.0
+        },
+        {
+          "type": "point",
+          "id": "p2",
+          "x": 38.5,
+          "y": 0.0
+        },
+        {
+          "type": "line",
+          "id": "l3",
+          "start": "p1",
+          "end": "p2"
+        },
+        {
+          "type": "point",
+          "id": "p4",
+          "x": 38.5,
+          "y": 61.65
+        },
+        {
+          "type": "line",
+          "id": "l5",
+          "start": "p2",
+          "end": "p4"
+        },
+        {
+          "type": "point",
+          "id": "p6",
+          "x": -15.3,
+          "y": 61.65
+        },
+        {
+          "type": "line",
+          "id": "l7",
+          "start": "p4",
+          "end": "p6"
+        },
+        {
+          "type": "line",
+          "id": "l8",
+          "start": "p6",
+          "end": "p1"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "horizontal",
+          "line": "l3"
+        },
+        {
+          "type": "horizontal",
+          "line": "l7"
+        },
+        {
+          "type": "vertical",
+          "line": "l5"
+        },
+        {
+          "type": "vertical",
+          "line": "l8"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "name": "ServoCradle",
+      "type": "extrude",
+      "sketch": "f3",
+      "depth": "wall+servo_h",
+      "op": "boss"
+    },
+    {
+      "id": "f5",
+      "name": "ServoPocketSketch",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": -15.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": -11.3,
+          "y": 32.35
+        },
+        {
+          "type": "point",
+          "id": "p2",
+          "x": 34.5,
+          "y": 32.35
+        },
+        {
+          "type": "line",
+          "id": "l3",
+          "start": "p1",
+          "end": "p2"
+        },
+        {
+          "type": "point",
+          "id": "p4",
+          "x": 34.5,
+          "y": 57.65
+        },
+        {
+          "type": "line",
+          "id": "l5",
+          "start": "p2",
+          "end": "p4"
+        },
+        {
+          "type": "point",
+          "id": "p6",
+          "x": -11.3,
+          "y": 57.65
+        },
+        {
+          "type": "line",
+          "id": "l7",
+          "start": "p4",
+          "end": "p6"
+        },
+        {
+          "type": "line",
+          "id": "l8",
+          "start": "p6",
+          "end": "p1"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "horizontal",
+          "line": "l3"
+        },
+        {
+          "type": "horizontal",
+          "line": "l7"
+        },
+        {
+          "type": "vertical",
+          "line": "l5"
+        },
+        {
+          "type": "vertical",
+          "line": "l8"
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "name": "ServoPocket",
+      "type": "extrude",
+      "sketch": "f5",
+      "depth": "servo_h",
+      "reverse": true,
+      "op": "cut"
+    },
+    {
+      "id": "f7",
+      "name": "CableSlotSketch",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": -54.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": 24.0,
+          "y": 41.5
+        },
+        {
+          "type": "point",
+          "id": "p2",
+          "x": 31.0,
+          "y": 41.5
+        },
+        {
+          "type": "line",
+          "id": "l3",
+          "start": "p1",
+          "end": "p2"
+        },
+        {
+          "type": "point",
+          "id": "p4",
+          "x": 31.0,
+          "y": 45.0
+        },
+        {
+          "type": "point",
+          "id": "p5",
+          "x": 31.0,
+          "y": 48.5
+        },
+        {
+          "type": "arc",
+          "id": "a6",
+          "center": "p4",
+          "start": "p2",
+          "end": "p5"
+        },
+        {
+          "type": "point",
+          "id": "p7",
+          "x": 24.0,
+          "y": 48.5
+        },
+        {
+          "type": "line",
+          "id": "l8",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "type": "point",
+          "id": "p9",
+          "x": 24.0,
+          "y": 45.0
+        },
+        {
+          "type": "arc",
+          "id": "a10",
+          "center": "p9",
+          "start": "p7",
+          "end": "p1"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "tangent",
+          "a": "l3",
+          "b": "a6"
+        },
+        {
+          "type": "tangent",
+          "a": "l8",
+          "b": "a10"
+        },
+        {
+          "type": "equal",
+          "a": "a6",
+          "b": "a10"
+        }
+      ]
+    },
+    {
+      "id": "f8",
+      "name": "CableSlot",
+      "type": "extrude",
+      "sketch": "f7",
+      "depth": "wall",
+      "op": "cut"
+    },
+    {
+      "id": "f9",
+      "name": "CheekProfile",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": 15.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": -20.0,
+          "y": 45.0
+        },
+        {
+          "type": "point",
+          "id": "p2",
+          "x": -20.0,
+          "y": 0.0
+        },
+        {
+          "type": "line",
+          "id": "l3",
+          "start": "p1",
+          "end": "p2"
+        },
+        {
+          "type": "point",
+          "id": "p4",
+          "x": 20.0,
+          "y": 0.0
+        },
+        {
+          "type": "line",
+          "id": "l5",
+          "start": "p2",
+          "end": "p4"
+        },
+        {
+          "type": "point",
+          "id": "p6",
+          "x": 20.0,
+          "y": 45.0
+        },
+        {
+          "type": "line",
+          "id": "l7",
+          "start": "p4",
+          "end": "p6"
+        },
+        {
+          "type": "point",
+          "id": "p8",
+          "x": 0.0,
+          "y": 45.0
+        },
+        {
+          "type": "arc",
+          "id": "a9",
+          "center": "p8",
+          "start": "p6",
+          "end": "p1"
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "f10",
+      "name": "BearingCheek",
+      "type": "extrude",
+      "sketch": "f9",
+      "depth": "cheek_t",
+      "op": "boss"
+    },
+    {
+      "id": "f11",
+      "name": "BearingSeatSketch",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": 15.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": 0.0,
+          "y": 45.0
+        },
+        {
+          "type": "circle",
+          "id": "c2",
+          "center": "p1",
+          "radius": 11.0
+        }
+      ],
+      "constraints": [
+        {
+          "type": "diameter",
+          "entity": "c2",
+          "value": "brg_od"
+        }
+      ]
+    },
+    {
+      "id": "f12",
+      "name": "BearingSeat",
+      "type": "extrude",
+      "sketch": "f11",
+      "depth": "brg_w",
+      "op": "cut"
+    },
+    {
+      "id": "f13",
+      "name": "BearingLipSketch",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": 15.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": 0.0,
+          "y": 45.0
+        },
+        {
+          "type": "circle",
+          "id": "c2",
+          "center": "p1",
+          "radius": 8.0
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "f14",
+      "name": "BearingLipHole",
+      "type": "extrude",
+      "sketch": "f13",
+      "depth": "cheek_t",
+      "op": "cut"
+    },
+    {
+      "id": "f15",
+      "name": "MountHoles",
+      "type": "hole",
+      "plane": {
+        "base": "top",
+        "offset": 5.0
+      },
+      "points": [
+        [
+          -21.0,
+          -22.0
+        ],
+        [
+          45.0,
+          -22.0
+        ],
+        [
+          -21.0,
+          53.0
+        ],
+        [
+          45.0,
+          53.0
+        ]
+      ],
+      "diameter": 4.5
+    },
+    {
+      "id": "f16",
+      "name": "RetainerInserts",
+      "type": "hole",
+      "plane": {
+        "base": "front",
+        "offset": -15.0
+      },
+      "points": [
+        [
+          22.0,
+          26.0
+        ],
+        [
+          32.0,
+          26.0
+        ]
+      ],
+      "diameter": "insert_d",
+      "depth": "insert_depth"
+    }
+  ]
+}
