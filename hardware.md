@@ -15,7 +15,7 @@ the kinematics in `explorations.ipynb`.
 |---|---|---|
 | Link lengths | `L1 = L2 = 100 mm` (joint axis to joint axis) | Matches the notebook. Keep these as RustWorks parameters so CAD and code agree. |
 | Plane of motion | Vertical (the arm lifts against gravity) | Worst case. A flat, SCARA-style arm needs much less torque. |
-| Payload | ~100 g at the tip | e.g. a pen holder or a small gripper |
+| Payload | ~100 g at the tip | e.g. a small gripper |
 | Link mass | ~50 g each (printed) | Replace with real values from RustWorks `mass_properties` |
 | Elbow motor mass | ~60 g | Rides on link 1, so the shoulder has to lift it |
 
@@ -82,11 +82,10 @@ bearing size, clearances) should be parameters or equations, not typed-in number
 | 3 | **Link 1** | Upper arm, from shoulder to elbow | Hub that bolts to the servo horn, shaft that rides in the 608, pocket for servo 2 at `L1` away, lightening cutouts, cable channel | Stiffness vs. weight; parametric length; ribs and shells |
 | 4 | **Elbow bearing cap / idler** | Supports the far side of the elbow joint | 608 seat, clamps onto link 1 with inserts | The same two-sided support idea as the shoulder |
 | 5 | **Link 2** | Forearm, from elbow to tool | Horn hub, shaft for the elbow bearing, tool mount at `L2`, as light as possible | Why distal mass matters (see motor sizing) |
-| 6 | **End effector: pen holder** | Lets the arm draw, a visual test of inverse kinematics | Clamp for a ~10 mm pen, optional spring or slot so the pen tip can give a little | Compliance; validating kinematics with a physical trace |
-| 7 | **Electronics tray** | Holds the bus adapter, power input, switch and fuse | Standoffs with inserts, vents, strain relief | Packaging electronics; cable management |
-| 8 | **Cable clips** | Route servo wires along the links | Snap-fit clips | Snap-fit design; avoiding wire snag through the joint range |
-| 9 | *(optional)* **Calibration jig** | Holds the arm at a known pose to zero the servos | Locating features to the base and both links | Calibration; datums |
-| 10 | *(later)* **Gripper** | Replaces the pen holder | Servo-driven parallel or rack-and-pinion jaws | Mechanisms, gear meshing |
+| 6 | **Electronics tray** | Holds the bus adapter, power input, switch and fuse | Standoffs with inserts, vents, strain relief | Packaging electronics; cable management |
+| 7 | **Cable clips** | Route servo wires along the links | Snap-fit clips | Snap-fit design; avoiding wire snag through the joint range |
+| 8 | *(optional)* **Calibration jig** | Holds the arm at a known pose to zero the servos | Locating features to the base and both links | Calibration; datums |
+| 9 | *(later)* **Gripper** | Mounts on the link 2 tool pad | Servo-driven parallel or rack-and-pinion jaws | Mechanisms, gear meshing |
 
 ### Design rules of thumb (for a 0.4 mm nozzle; tune with a test print)
 - **Measure first.** Model the servo and the bearing as simple reference parts
@@ -112,7 +111,7 @@ All parts share one world frame (Y up, mm). The shoulder axis runs along Z at
 | `shoulder_bracket.rwpart` | v1 | Servo cradle, 608 bearing cheek, 4× M4 base holes, 2× M3 inserts for the retainer |
 | `servo_retainer.rwpart` | v1 | 3 mm plate, 2× countersunk M3. The same part is used at the shoulder and the elbow |
 | `link1.rwpart` | v1 | Two side plates joined by a web. Horn plate (4× M3 on a Ø14 circle, unverified), bearing plate with an M8 pin hole and an inner-race boss, elbow servo cradle. About 60 g in PETG if printed solid |
-| `link2.rwpart` | v1 | 5 mm plate on the elbow horn (4× countersunk M3 on a Ø14 circle, unverified), lightening slot, tool pad at `L1+L2` with 3× M3 inserts and a Ø6 center hole for the pen holder. About 15 g in PETG |
+| `link2.rwpart` | v1 | 5 mm plate on the elbow horn (4× countersunk M3 on a Ø14 circle, unverified), lightening slot, tool pad at `L1+L2` with 3× M3 inserts and a Ø6 center hole for a future end effector. About 15 g in PETG |
 | `sts3215_ref.rwpart` | reference only | Rough servo outline + horn disk, used to check fit. **Dimensions are guesses** |
 | `shoulder.rwasm` | — | Bracket, link 1, both servos, both retainers. Overlap check: clear |
 
@@ -136,4 +135,4 @@ A hex key reaches the horn screws through the holes in the bearing-side plate.
 4. Add link 1, the elbow and link 2. Check the whole assembly in RustWorks.
 5. Print, assemble and wire it up. Read servo positions and compare them
    with forward kinematics.
-6. Add the pen holder and draw shapes with inverse kinematics.
+6. Move the tool point along paths with inverse kinematics, then add a gripper.
