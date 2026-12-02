@@ -1,0 +1,336 @@
+{
+  "format": "rustworks-part/1",
+  "name": "link2",
+  "units": "mm",
+  "parameters": {
+    "L1": 100.0,
+    "L2": 100.0,
+    "csk_d": 6.5,
+    "horn_center": 7.0,
+    "horn_hole": 3.4,
+    "insert_d": 4.0,
+    "insert_depth": 6.0,
+    "pad_t": 8.0,
+    "plate_t": 5.0,
+    "tool_bore": 6.0
+  },
+  "features": [
+    {
+      "id": "f1",
+      "name": "PlateSlot",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": 28.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": 100.0,
+          "y": 33.0
+        },
+        {
+          "type": "point",
+          "id": "p2",
+          "x": 200.0,
+          "y": 33.0
+        },
+        {
+          "type": "line",
+          "id": "l3",
+          "start": "p1",
+          "end": "p2"
+        },
+        {
+          "type": "point",
+          "id": "p4",
+          "x": 200.0,
+          "y": 45.0
+        },
+        {
+          "type": "point",
+          "id": "p5",
+          "x": 200.0,
+          "y": 57.0
+        },
+        {
+          "type": "arc",
+          "id": "a6",
+          "center": "p4",
+          "start": "p2",
+          "end": "p5"
+        },
+        {
+          "type": "point",
+          "id": "p7",
+          "x": 100.0,
+          "y": 57.0
+        },
+        {
+          "type": "line",
+          "id": "l8",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "type": "point",
+          "id": "p9",
+          "x": 100.0,
+          "y": 45.0
+        },
+        {
+          "type": "arc",
+          "id": "a10",
+          "center": "p9",
+          "start": "p7",
+          "end": "p1"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "tangent",
+          "a": "l3",
+          "b": "a6"
+        },
+        {
+          "type": "tangent",
+          "a": "l8",
+          "b": "a10"
+        },
+        {
+          "type": "equal",
+          "a": "a6",
+          "b": "a10"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "name": "Plate",
+      "type": "extrude",
+      "sketch": "f1",
+      "depth": "plate_t",
+      "op": "boss"
+    },
+    {
+      "id": "f3",
+      "name": "LighteningSketch",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": 27.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": 122.0,
+          "y": 40.0
+        },
+        {
+          "type": "point",
+          "id": "p2",
+          "x": 176.0,
+          "y": 40.0
+        },
+        {
+          "type": "line",
+          "id": "l3",
+          "start": "p1",
+          "end": "p2"
+        },
+        {
+          "type": "point",
+          "id": "p4",
+          "x": 176.0,
+          "y": 45.0
+        },
+        {
+          "type": "point",
+          "id": "p5",
+          "x": 176.0,
+          "y": 50.0
+        },
+        {
+          "type": "arc",
+          "id": "a6",
+          "center": "p4",
+          "start": "p2",
+          "end": "p5"
+        },
+        {
+          "type": "point",
+          "id": "p7",
+          "x": 122.0,
+          "y": 50.0
+        },
+        {
+          "type": "line",
+          "id": "l8",
+          "start": "p5",
+          "end": "p7"
+        },
+        {
+          "type": "point",
+          "id": "p9",
+          "x": 122.0,
+          "y": 45.0
+        },
+        {
+          "type": "arc",
+          "id": "a10",
+          "center": "p9",
+          "start": "p7",
+          "end": "p1"
+        }
+      ],
+      "constraints": [
+        {
+          "type": "tangent",
+          "a": "l3",
+          "b": "a6"
+        },
+        {
+          "type": "tangent",
+          "a": "l8",
+          "b": "a10"
+        },
+        {
+          "type": "equal",
+          "a": "a6",
+          "b": "a10"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "name": "LighteningSlot",
+      "type": "extrude",
+      "sketch": "f3",
+      "depth": 10.0,
+      "op": "cut"
+    },
+    {
+      "id": "f5",
+      "name": "ToolPadSketch",
+      "type": "sketch",
+      "plane": {
+        "base": "front",
+        "offset": 28.0
+      },
+      "entities": [
+        {
+          "type": "point",
+          "id": "p1",
+          "x": 200.0,
+          "y": 45.0
+        },
+        {
+          "type": "circle",
+          "id": "c2",
+          "center": "p1",
+          "radius": 11.0
+        }
+      ],
+      "constraints": []
+    },
+    {
+      "id": "f6",
+      "name": "ToolPad",
+      "type": "extrude",
+      "sketch": "f5",
+      "depth": "pad_t",
+      "op": "boss"
+    },
+    {
+      "id": "f7",
+      "name": "HornScrewHoles",
+      "type": "hole",
+      "plane": {
+        "base": "front",
+        "offset": 33.0
+      },
+      "points": [
+        [
+          104.94974746830584,
+          49.94974746830583
+        ],
+        [
+          95.05025253169416,
+          49.94974746830583
+        ],
+        [
+          95.05025253169416,
+          40.05025253169417
+        ],
+        [
+          104.94974746830584,
+          40.05025253169417
+        ]
+      ],
+      "diameter": "horn_hole",
+      "countersink": {
+        "diameter": "csk_d",
+        "angle": 90.0
+      }
+    },
+    {
+      "id": "f8",
+      "name": "HornCenterAccess",
+      "type": "hole",
+      "plane": {
+        "base": "front",
+        "offset": 33.0
+      },
+      "points": [
+        [
+          100.0,
+          45.0
+        ]
+      ],
+      "diameter": "horn_center"
+    },
+    {
+      "id": "f9",
+      "name": "ToolInserts",
+      "type": "hole",
+      "plane": {
+        "base": "front",
+        "offset": 36.0
+      },
+      "points": [
+        [
+          200.0,
+          52.0
+        ],
+        [
+          193.93782217350892,
+          41.5
+        ],
+        [
+          206.06217782649108,
+          41.5
+        ]
+      ],
+      "diameter": "insert_d",
+      "depth": "insert_depth"
+    },
+    {
+      "id": "f10",
+      "name": "ToolBore",
+      "type": "hole",
+      "plane": {
+        "base": "front",
+        "offset": 36.0
+      },
+      "points": [
+        [
+          200.0,
+          45.0
+        ]
+      ],
+      "diameter": "tool_bore"
+    }
+  ]
+}
