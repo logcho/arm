@@ -1,0 +1,86 @@
+<!--
+  2-link arm, built from the RustWorks parts in ../cad (meshes exported to meshes/).
+
+  Frames: the CAD is Y-up in mm. Everything sits under `cad_frame`, which turns
+  CAD Y-up into MuJoCo Z-up, so all numbers below can be read straight off the CAD
+  (converted to metres). The shoulder axis is CAD Z at (0, 45) mm; the elbow is
+  100 mm further along link 1's X. At q = 0 both links point horizontally along +X.
+
+  Draft: the masses, servo torque and gearbox numbers are estimates. See sim/README.md.
+-->
+<mujoco model="two_link_arm">
+  <compiler angle="degree" meshdir="meshes"/>
+  <option timestep="0.001" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+  </visual>
+
+  <default>
+    <!-- Meshes are for looks and mass only; joint limits (from the CAD sweeps) stand in for collisions. -->
+    <geom contype="0" conaffinity="0"/>
+    <!-- STS3215 gearbox: reflected rotor inertia, viscous damping and friction (estimates). -->
+    <joint type="hinge" axis="0 0 1" limited="true" armature="0.003" damping="0.1" frictionloss="0.02"/>
+    <!-- STS3215 at 7.4 V: stall torque ~1.9 N·m. Capped a little lower so we never plan at stall. -->
+    <position kp="50" dampratio="1" forcerange="-1.8 1.8" forcelimited="true"/>
+  </default>
+
+  <asset>
+    <mesh name="bracket"  file="shoulder_bracket.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="retainer" file="servo_retainer.stl"   scale="0.001 0.001 0.001"/>
+    <mesh name="link1"    file="link1.stl"            scale="0.001 0.001 0.001"/>
+    <mesh name="link2"    file="link2.stl"            scale="0.001 0.001 0.001"/>
+    <mesh name="servo"    file="sts3215_ref.stl"      scale="0.001 0.001 0.001"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".85 .87 .9" rgb2=".75 .78 .82" width="300" height="300"/>
+    <material name="floor" texture="grid" texrepeat="8 8"/>
+    <material name="pla_grey"   rgba=".62 .66 .71 1"/>
+    <material name="pla_blue"   rgba=".31 .56 .84 1"/>
+    <material name="pla_green"  rgba=".36 .72 .36 1"/>
+    <material name="pla_orange" rgba=".91 .64 .24 1"/>
+    <material name="servo"      rgba=".2 .23 .27 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.1 -0.3 0.5" dir="0 0.5 -1" diffuse=".8 .8 .8"/>
+    <geom name="floor" type="plane" size="0.4 0.4 0.01" material="floor"/>
+    <camera name="front" pos="0.08 -0.75 0.16" xyaxes="1 0 0 0 0.12 1"/>
+
+    <body name="cad_frame" euler="90 0 0">
+      <!-- Fixed base: bracket, shoulder servo, retainer (part positions are already in the CAD frame). -->
+      <geom name="bracket"   type="mesh" mesh="bracket"  material="pla_grey"   mass="0.110"/>
+      <geom name="servo1"    type="mesh" mesh="servo"    material="servo"      mass="0.055"/>
+      <geom name="retainer1" type="mesh" mesh="retainer" material="pla_orange" mass="0.002"/>
+
+      <body name="link1" pos="0 0.045 0">
+        <joint name="shoulder" range="-20 210"/>
+        <geom name="link1"     type="mesh" mesh="link1"    material="pla_blue"   mass="0.042" pos="0 -0.045 0"/>
+        <!-- Elbow servo and its retainer ride on link 1: rotated 180° about Z, shaft at (100, 45) mm, face at z = 24 mm. -->
+        <geom name="servo2"    type="mesh" mesh="servo"    material="servo"      mass="0.055" pos="0.1 0.045 0.039" quat="0 0 0 1"/>
+        <geom name="retainer2" type="mesh" mesh="retainer" material="pla_orange" mass="0.002" pos="0.1 0.045 0.039" quat="0 0 0 1"/>
+
+        <body name="link2" pos="0.1 0 0">
+          <joint name="elbow" range="-180 180"/>
+          <geom name="link2" type="mesh" mesh="link2" material="pla_green" mass="0.010" pos="-0.1 -0.045 0"/>
+          <!-- Tool point: centre of the tool pad face, at L1 + L2 from the shoulder. -->
+          <site name="tool" pos="0.1 0 0.036" size="0.004" rgba="1 0.2 0.2 1"/>
+          <!-- Stand-in payload (~100 g) in its own body so Python can change its mass (ArmSim.set_payload). -->
+          <body name="payload" pos="0.1 0 0.048">
+            <geom name="payload" type="sphere" size="0.012" mass="0.1" rgba=".9 .3 .3 .6"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- ctrlrange is in radians (compiler angle="degree" converts joint ranges, not actuator ranges). -->
+    <position name="shoulder" joint="shoulder" ctrlrange="-0.349066 3.665191"/>
+    <position name="elbow"    joint="elbow"    ctrlrange="-3.141593 3.141593"/>
+  </actuator>
+
+  <sensor>
+    <actuatorfrc name="shoulder_torque" actuator="shoulder"/>
+    <actuatorfrc name="elbow_torque"    actuator="elbow"/>
+    <framepos    name="tool_pos" objtype="site" objname="tool"/>
+  </sensor>
+</mujoco>
