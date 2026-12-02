@@ -17,7 +17,8 @@
   </visual>
 
   <default>
-    <!-- Meshes are for looks and mass only; joint limits (from the CAD sweeps) stand in for collisions. -->
+    <!-- Groups: 1 = printed parts, 2 = servos and horns (toggle in the viewer with keys 1 / 2).
+         Meshes are for looks and mass only; joint limits (from the CAD sweeps) stand in for collisions. -->
     <geom contype="0" conaffinity="0"/>
     <!-- STS3215 gearbox: reflected rotor inertia, viscous damping and friction (estimates). -->
     <joint type="hinge" axis="0 0 1" limited="true" armature="0.003" damping="0.1" frictionloss="0.02"/>
@@ -37,7 +38,8 @@
     <material name="pla_blue"   rgba=".31 .56 .84 1"/>
     <material name="pla_green"  rgba=".36 .72 .36 1"/>
     <material name="pla_orange" rgba=".91 .64 .24 1"/>
-    <material name="servo"      rgba=".2 .23 .27 1"/>
+    <material name="servo"      rgba=".16 .2 .3 1" specular=".4" shininess=".5"/>
+    <material name="horn"       rgba=".82 .84 .88 1" specular=".9" shininess=".9"/>
   </asset>
 
   <worldbody>
@@ -47,20 +49,26 @@
 
     <body name="cad_frame" euler="90 0 0">
       <!-- Fixed base: bracket, shoulder servo, retainer (part positions are already in the CAD frame). -->
-      <geom name="bracket"   type="mesh" mesh="bracket"  material="pla_grey"   mass="0.110"/>
-      <geom name="servo1"    type="mesh" mesh="servo"    material="servo"      mass="0.055"/>
-      <geom name="retainer1" type="mesh" mesh="retainer" material="pla_orange" mass="0.002"/>
+      <geom name="bracket"   type="mesh" mesh="bracket"  material="pla_grey"   mass="0.110" group="1"/>
+      <geom name="servo1"    type="mesh" mesh="servo"    material="servo"      mass="0.055" group="2"/>
+      <geom name="retainer1" type="mesh" mesh="retainer" material="pla_orange" mass="0.002" group="1"/>
 
       <body name="link1" pos="0 0.045 0">
         <joint name="shoulder" range="-20 210"/>
-        <geom name="link1"     type="mesh" mesh="link1"    material="pla_blue"   mass="0.042" pos="0 -0.045 0"/>
+        <geom name="link1"     type="mesh" mesh="link1"    material="pla_blue"   mass="0.042" pos="0 -0.045 0" group="1"/>
+        <!-- Shoulder horn turns with link 1 (servo face z = -15 mm). The bar marks its rotation. -->
+        <geom name="horn1"      type="cylinder" size="0.0112 0.002" pos="0 0 -0.013" material="horn" mass="0.004" group="2"/>
+        <geom name="horn1_mark" type="box" size="0.005 0.0012 0.0004" pos="0.005 0 -0.0108" rgba=".1 .1 .1 1" mass="0" group="2"/>
         <!-- Elbow servo and its retainer ride on link 1: rotated 180° about Z, shaft at (100, 45) mm, face at z = 24 mm. -->
-        <geom name="servo2"    type="mesh" mesh="servo"    material="servo"      mass="0.055" pos="0.1 0.045 0.039" quat="0 0 0 1"/>
-        <geom name="retainer2" type="mesh" mesh="retainer" material="pla_orange" mass="0.002" pos="0.1 0.045 0.039" quat="0 0 0 1"/>
+        <geom name="servo2"    type="mesh" mesh="servo"    material="servo"      mass="0.055" pos="0.1 0.045 0.039" quat="0 0 0 1" group="2"/>
+        <geom name="retainer2" type="mesh" mesh="retainer" material="pla_orange" mass="0.002" pos="0.1 0.045 0.039" quat="0 0 0 1" group="1"/>
 
         <body name="link2" pos="0.1 0 0">
           <joint name="elbow" range="-180 180"/>
-          <geom name="link2" type="mesh" mesh="link2" material="pla_green" mass="0.010" pos="-0.1 -0.045 0"/>
+          <geom name="link2" type="mesh" mesh="link2" material="pla_green" mass="0.010" pos="-0.1 -0.045 0" group="1"/>
+          <!-- Elbow horn turns with link 2 (servo face z = 24 mm). -->
+          <geom name="horn2"      type="cylinder" size="0.0112 0.002" pos="0 0 0.026" material="horn" mass="0.004" group="2"/>
+          <geom name="horn2_mark" type="box" size="0.005 0.0012 0.0004" pos="0.005 0 0.0282" rgba=".1 .1 .1 1" mass="0" group="2"/>
           <!-- Tool point: centre of the tool pad face, at L1 + L2 from the shoulder. -->
           <site name="tool" pos="0.1 0 0.036" size="0.004" rgba="1 0.2 0.2 1"/>
           <!-- Stand-in payload (~100 g) in its own body so Python can change its mass (ArmSim.set_payload). -->

@@ -5,11 +5,27 @@ kinematics, trajectories and servo torque before (and alongside) the real build.
 
 ```bash
 pip install -r requirements.txt                       # adds mujoco
-.venv/bin/python -m mujoco.viewer --mjcf=sim/arm.xml  # interactive viewer; joint sliders under "Control"
+.venv/bin/python -m mujoco.viewer --mjcf="$PWD/sim/arm.xml"  # interactive viewer; joint sliders under "Control"
 .venv/bin/python sim/demo.py                          # runs a routine, writes demo.png + snapshot.png
 ```
 
+Run these from the repo root. Give the viewer an **absolute** path (that's what
+`$PWD` is for): on macOS its window library changes the working directory on
+startup, so a relative `sim/arm.xml` fails with "error opening file".
+
 Or open `simulation.ipynb` at the repo root.
+
+### Seeing the servos
+
+The servos sit inside the printed cradles, so they're mostly hidden. The viewer
+can show or hide groups of parts (Rendering panel, or number keys):
+
+| Key | Group | Parts |
+|---|---|---|
+| `1` | printed parts | bracket, links, retainers |
+| `2` | servos | both STS3215 bodies and their (silver) horns |
+
+Press `1` to hide the printed parts and see the servos inside.
 
 ## Files
 
